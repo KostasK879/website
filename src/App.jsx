@@ -6,6 +6,17 @@ import useRouteMeta from './useRouteMeta.js';
 
 const CONTACT_EMAIL = 'hello@nodusai.io';
 
+// Live heating demo: fictional Ashcombe Heating & Gas, answered by Ellie.
+const DEMO_PHONE_DISPLAY = '+1 (442) 288-0083';
+const DEMO_PHONE_TEL = 'tel:+14422880083';
+const DEMO_SITE = 'https://swift-clear-demo.vercel.app';
+const DEMO_PROMPTS = [
+  "my boiler's stopped working",
+  'how much is a new combi?',
+  'do you do heat pumps, is there a grant?',
+  'can someone come right now?',
+];
+
 // Contact form endpoint (Formspree / Resend API route etc.), set VITE_FORM_ENDPOINT in Vercel.
 const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || '/api/contact';
 
@@ -187,9 +198,65 @@ const pageFromPath = pathname => {
       );
     };
 
+    const LinkPrimary = ({ href, children, external = false, onClick, style = {} }) => {
+      const [hov, setHov] = useState(false);
+      return (
+        <a href={href} onClick={onClick} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: hov ? 'rgba(0,212,255,0.82)' : 'var(--accent, #00D4FF)', color: '#06060F', textDecoration: 'none', padding: '13px 32px', borderRadius: '8px', fontSize: '14px', fontWeight: 600, fontFamily: "'Space Grotesk',sans-serif", letterSpacing: '0.03em', transition: 'background 0.2s ease', ...style }}>
+          {children}
+        </a>
+      );
+    };
+
+    const LinkGhost = ({ href, children, external = false, onClick, style = {} }) => {
+      const [hov, setHov] = useState(false);
+      return (
+        <a href={href} onClick={onClick} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+          className="liquid-glass"
+          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.14)', color: hov ? '#06060F' : 'white', background: hov ? 'rgba(255,255,255,0.92)' : 'transparent', textDecoration: 'none', padding: '13px 32px', borderRadius: '8px', fontSize: '14px', fontWeight: 400, fontFamily: "'Space Grotesk',sans-serif", transition: 'all 0.2s ease', ...style }}>
+          {children}
+        </a>
+      );
+    };
+
+    const LiveDemoPanel = ({ headingAs: Heading = 'h2', title = 'Hear Ellie live.', compact = false }) => (
+      <div className="demo-panel box-pad" id={compact ? 'hear-ellie' : undefined}>
+        <Label>Live demo</Label>
+        <Heading className="demo-heading">{title}</Heading>
+        <p className="demo-lead">
+          Never miss a breakdown call again. Ellie answers 24/7 in your company name, qualifies the job, gives guide prices, books the survey, and texts you the details. Gas-emergency calls are handled safely.
+        </p>
+        <p className="demo-audience">
+          Built for heating and boiler businesses across the UK, and for other high-ticket trades such as roofers, driveways, and loft conversions.
+        </p>
+        <a className="demo-call" href={DEMO_PHONE_TEL}>
+          <span className="demo-call-kicker">Tap to call</span>
+          <span className="demo-call-title">Call Ellie now</span>
+          <span className="demo-call-number">{DEMO_PHONE_DISPLAY}</span>
+        </a>
+        <p className="demo-note">
+          This is a demo line for Ashcombe Heating &amp; Gas, a sample heating company. Ellie answers as Ashcombe, not as NODUS. If a caller reports a gas smell, she treats it as an emergency and directs them to the National Gas Emergency Service on 0800 111 999.
+        </p>
+        <div className="demo-prompts">
+          <div className="demo-prompts-label">Try saying</div>
+          <ul>
+            {DEMO_PROMPTS.map(prompt => (
+              <li key={prompt}>“{prompt}”</li>
+            ))}
+          </ul>
+        </div>
+        <div className="demo-actions">
+          <LinkPrimary href={DEMO_SITE} external>View the Ashcombe demo site</LinkPrimary>
+          {compact && <LinkGhost href="/demo">Open the demo page</LinkGhost>}
+        </div>
+      </div>
+    );
+
     // ─── MARQUEE ──────────────────────────────────────────────────────────────
     const Marquee = () => {
-      const items = ['AI Receptionists', 'Missed-call text-back', 'Quote & booking bots', 'Workflow Automation', 'UK trade businesses', 'After-hours answering', 'Job booking', 'Text the details'];
+      const items = ['AI Receptionists', 'Missed-call text-back', 'Quote & booking bots', 'Heating & boiler firms', 'UK high-ticket trades', 'After-hours answering', 'Job booking', 'Text the details'];
       const repeated = [...items, ...items, ...items];
       return (
         <div style={{ overflow: 'hidden', borderTop: '1px solid rgba(255,255,255,0.06)', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '18px 0', background: 'rgba(255,255,255,0.02)' }}>
@@ -261,7 +328,7 @@ const pageFromPath = pathname => {
             <div style={{ position: 'relative', zIndex: 2, minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '120px 28px 160px' }}>
               <FadeIn delay={80} duration={600}>
                 <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '10px', letterSpacing: '0.28em', color: accentColor || 'var(--accent, #00D4FF)', marginBottom: '36px', textTransform: 'uppercase' }}>
-                  AI Receptionists · United Kingdom
+                  AI Receptionists · Heating &amp; high-ticket trades · United Kingdom
                 </div>
               </FadeIn>
               <AnimatedHeading as="h1" text={headline} delay={220} charDelay={28}
@@ -269,14 +336,14 @@ const pageFromPath = pathname => {
               {heroSubtext !== false && (
                 <FadeIn delay={1100} duration={900} style={{ maxWidth: '640px', marginBottom: '44px' }}>
                   <p style={{ fontSize: 'clamp(15px,1.8vw,19px)', color: 'rgba(255,255,255,0.7)', lineHeight: 1.65, fontWeight: 300 }}>
-                    NODUS AI builds AI receptionists for UK trade and service businesses. They answer every call, quote and book jobs, and text you the details.
+                    NODUS AI builds AI receptionists for UK heating, boiler, and high-ticket trade businesses. They answer every call, quote and book jobs, and text you the details.
                   </p>
                 </FadeIn>
               )}
               <FadeIn delay={1500} duration={900}>
-                <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <BtnPrimary onClick={() => setPage('contact')} style={{ borderRadius: r }}>Get in Touch</BtnPrimary>
-                  <BtnGhost onClick={() => setPage('services')} style={{ borderRadius: r }}>What We Build</BtnGhost>
+                <div className="hero-ctas" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <LinkPrimary href="/demo" onClick={e => { e.preventDefault(); setPage('demo'); }} style={{ borderRadius: r }}>Hear Ellie live</LinkPrimary>
+                  <LinkGhost href="/contact" onClick={e => { e.preventDefault(); setPage('contact'); }} style={{ borderRadius: r }}>Get in Touch</LinkGhost>
                 </div>
               </FadeIn>
             </div>
@@ -293,6 +360,13 @@ const pageFromPath = pathname => {
 
           {/* Marquee */}
           <Marquee />
+
+          {/* Live demo */}
+          <Section style={{ paddingTop: '72px', paddingBottom: '40px' }}>
+            <ScrollReveal>
+              <LiveDemoPanel compact />
+            </ScrollReveal>
+          </Section>
 
           {/* What we do */}
           <Section>
@@ -393,7 +467,7 @@ const pageFromPath = pathname => {
             </ScrollReveal>
             <ScrollReveal delay={180}>
               <p style={{ fontSize: 'clamp(16px,2vw,22px)', color: 'rgba(255,255,255,0.62)', lineHeight: 1.65, maxWidth: '580px', marginTop: '28px', fontWeight: 300 }}>
-                A UK practice building AI receptionists for trade and service businesses. Precise, considered, and allergic to unnecessary complexity.
+                A UK practice building AI receptionists for heating, boiler, and high-ticket trade businesses. Precise, considered, and allergic to unnecessary complexity.
               </p>
             </ScrollReveal>
           </div>
@@ -494,7 +568,7 @@ const pageFromPath = pathname => {
     // ─── SERVICES PAGE ────────────────────────────────────────────────────────
     const ServicesPage = ({ setPage }) => {
       const svcs = [
-        { num: '01', title: 'AI Receptionist', desc: "Answers every call for UK trade and service businesses. It takes the job, speaks like part of the team, and texts you the details.", tags: ['Call answering', 'Job details', 'After hours', 'Text the details'] },
+        { num: '01', title: 'AI Receptionist', desc: "Answers every call for UK heating, boiler, and high-ticket trade businesses. It takes the job, speaks like part of the team, and texts you the details.", tags: ['Call answering', 'Job details', 'After hours', 'Text the details'] },
         { num: '02', title: 'Missed-call text-back', desc: "When you can't pick up, the customer still hears back. A text goes out, the enquiry is captured, and you get what they needed.", tags: ['Missed calls', 'SMS follow-up', 'Lead capture', 'Same day'] },
         { num: '03', title: 'Quote & booking bots', desc: "Quotes the job and books it in from the conversation. Less phone tag, and a shorter gap between the enquiry and the diary.", tags: ['Quotes', 'Bookings', 'Diary', 'Confirmations'] },
         { num: '04', title: 'Workflow Automation', desc: "End-to-end automation of complex, multi-step business processes. We map your operations, identify maximum points of leverage, and deploy systems that run without human intervention — around the clock.", tags: ['Process mapping', 'API orchestration', 'Error handling', 'Monitoring'] },
@@ -518,7 +592,7 @@ const pageFromPath = pathname => {
               </ScrollReveal>
               <ScrollReveal delay={180}>
                 <p style={{ fontSize: 'clamp(15px,1.8vw,20px)', color: 'rgba(255,255,255,0.62)', maxWidth: '520px', marginTop: '24px', fontWeight: 300, lineHeight: 1.65 }}>
-                  AI receptionists, missed-call text-back, and quote and booking bots for UK trade and service businesses. Workflow automation sits underneath, for everything around the call.
+                  AI receptionists, missed-call text-back, and quote and booking bots for UK heating, boiler, and high-ticket trade businesses. Workflow automation sits underneath, for everything around the call.
                 </p>
               </ScrollReveal>
             </div>
@@ -594,18 +668,22 @@ const pageFromPath = pathname => {
         <Section>
           <article className="box-pad" style={{ marginBottom: '28px', padding: '44px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}>
             <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--accent, #00D4FF)', marginBottom: '18px' }}>Demo build</div>
-            <h2 style={{ fontSize: 'clamp(26px,3vw,40px)', fontWeight: 700, letterSpacing: '-0.035em', marginBottom: '14px' }}>Swift Clear</h2>
+            <h2 style={{ fontSize: 'clamp(26px,3vw,40px)', fontWeight: 700, letterSpacing: '-0.035em', marginBottom: '14px' }}>Ashcombe Heating &amp; Gas</h2>
             <p style={{ fontSize: '15px', color: 'rgba(255,255,255,0.66)', lineHeight: 1.75, maxWidth: '640px', marginBottom: '28px' }}>
-              A demo AI receptionist and quote/booking system built for a UK waste-removal firm. This is a demonstration of the product, not a paying client engagement, so there are no results to report.
+              A demo AI receptionist and quote/booking system built for a sample UK heating and boiler firm. Ellie answers as Ashcombe, qualifies the job, gives guide prices, books the survey, and texts the details. This is a demonstration of the product, not a paying client engagement, so there are no results to report.
             </p>
-            <a href="https://swift-clear.vercel.app" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: 'var(--accent, #00D4FF)', color: '#06060F', textDecoration: 'none', padding: '13px 32px', borderRadius: '8px', fontSize: '14px', fontWeight: 600, fontFamily: "'Space Grotesk',sans-serif", letterSpacing: '0.03em' }}>
-              View the Swift Clear demo
-            </a>
+            <div className="demo-actions">
+              <LinkPrimary href="/demo" onClick={e => { e.preventDefault(); setPage('demo'); }}>Hear Ellie live</LinkPrimary>
+              <LinkGhost href={DEMO_SITE} external>View the Ashcombe demo site</LinkGhost>
+            </div>
           </article>
           <div style={{ padding: '52px 40px', borderRadius: '14px', border: '1px solid rgba(0,212,255,0.14)', background: 'rgba(0,212,255,0.03)', textAlign: 'center' }}>
-            <h3 style={{ fontSize: 'clamp(20px,2.4vw,28px)', fontWeight: 600, letterSpacing: '-0.03em', marginBottom: '12px' }}>Want to see a live demo?</h3>
-            <p style={{ color: 'rgba(255,255,255,0.64)', marginBottom: '28px', fontSize: '15px', lineHeight: 1.65 }}>We'll walk you through a working system built for a business like yours.</p>
-            <BtnPrimary onClick={() => setPage('contact')}>Book a Demo</BtnPrimary>
+            <h3 style={{ fontSize: 'clamp(20px,2.4vw,28px)', fontWeight: 600, letterSpacing: '-0.03em', marginBottom: '12px' }}>Want to hear it on a real call?</h3>
+            <p style={{ color: 'rgba(255,255,255,0.64)', marginBottom: '28px', fontSize: '15px', lineHeight: 1.65 }}>Call the demo line, or we can walk you through a working system built for a business like yours.</p>
+            <div className="demo-actions" style={{ justifyContent: 'center' }}>
+              <LinkPrimary href={DEMO_PHONE_TEL}>Call Ellie now</LinkPrimary>
+              <BtnPrimary onClick={() => setPage('contact')}>Book a Demo</BtnPrimary>
+            </div>
           </div>
         </Section>
       </div>
@@ -671,7 +749,7 @@ const pageFromPath = pathname => {
             <div className="grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'start', marginBottom: '90px' }}>
               <ScrollReveal>
                 <p style={{ fontSize: '19px', lineHeight: 1.7, color: 'rgba(255,255,255,0.7)', fontWeight: 300, marginBottom: '52px' }}>
-                  Tell us how calls come in and where the jobs get lost. An AI receptionist, missed-call text-back, or booking bot for your UK business starts with that conversation.
+                  Tell us how calls come in and where the jobs get lost. An AI receptionist, missed-call text-back, or booking bot for your UK heating or high-ticket trade business starts with that conversation.
                 </p>
                 {[['EMAIL', CONTACT_EMAIL, `mailto:${CONTACT_EMAIL}`], ['LOCATION', 'United Kingdom', null]].map(([lbl, val, href]) => (
                   <div key={lbl} style={{ marginBottom: '32px' }}>
@@ -712,7 +790,8 @@ const pageFromPath = pathname => {
                 <h2 style={{ fontSize: 'clamp(24px,3vw,42px)', fontWeight: 700, letterSpacing: '-0.035em', marginBottom: '48px' }}>Before you reach out.</h2>
               </ScrollReveal>
               {[
-                { q: "What size companies do you work with?", a: "UK trade and service businesses of different sizes — a small firm losing jobs to missed calls, or a larger operation whose diary needs to fill itself. What matters is a clear problem and the will to fix it properly." },
+                { q: "What size companies do you work with?", a: "UK heating, boiler, and high-ticket trade businesses of different sizes — a small firm losing jobs to missed calls, or a larger operation whose diary needs to fill itself. What matters is a clear problem and the will to fix it properly." },
+                { q: "Can I hear the receptionist before we talk?", a: "Yes. Call Ellie on the demo line at +1 (442) 288-0083. She answers as Ashcombe Heating & Gas, a sample heating company, so you can hear how a breakdown, a new boiler quote, or a heat pump inquiry is handled." },
                 { q: "How long does a typical project take?", a: "It depends entirely on scope. A focused single-workflow automation might take 2–4 weeks from discovery to deployment. A broader multi-system integration engagement could run 2–3 months. We'll give you a realistic timeline before we start." },
                 { q: "Do you offer ongoing support after deployment?", a: "Yes, and we think it's essential. AI systems need monitoring, tuning, and occasional updates as your business evolves. We offer ongoing support arrangements and won't disappear after the first deploy." },
                 { q: "What if we don't know exactly what we need?", a: "That's the most common starting point. A discovery call helps us understand your situation and identify the highest-leverage opportunities. You'll leave with clarity on what's possible and what we'd recommend — with no obligation." },
@@ -733,7 +812,7 @@ const pageFromPath = pathname => {
         window.addEventListener('scroll', h, { passive: true });
         return () => window.removeEventListener('scroll', h);
       }, []);
-      const links = [{ label: 'About', id: 'about' }, { label: 'Services', id: 'services' }, { label: 'Work', id: 'work' }];
+      const links = [{ label: 'Demo', id: 'demo' }, { label: 'About', id: 'about' }, { label: 'Services', id: 'services' }, { label: 'Work', id: 'work' }];
       const go = id => { setPage(id); setMobileOpen(false); };
       const frosted = navStyle !== 'minimal';
 
@@ -751,12 +830,12 @@ const pageFromPath = pathname => {
                   </a>
                 );
               })}
-              <button onClick={() => go('contact')}
-                style={{ background: accentColor || 'var(--accent, #00D4FF)', color: '#06060F', border: 'none', padding: '9px 20px', borderRadius: '7px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: "'Space Grotesk',sans-serif", letterSpacing: '0.02em', transition: 'opacity 0.2s' }}
+              <a href={DEMO_PHONE_TEL}
+                style={{ background: accentColor || 'var(--accent, #00D4FF)', color: '#06060F', textDecoration: 'none', padding: '9px 20px', borderRadius: '7px', fontSize: '13px', fontWeight: 600, fontFamily: "'Space Grotesk',sans-serif", letterSpacing: '0.02em', transition: 'opacity 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.opacity = '0.82'}
                 onMouseLeave={e => e.currentTarget.style.opacity = '1'}>
-                Get in Touch
-              </button>
+                Call Ellie
+              </a>
             </div>
             <button id="ham" aria-label="Menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(o => !o)} style={{ background: 'none', border: 'none', cursor: 'pointer', flexDirection: 'column', gap: '5px', padding: '4px', display: 'none' }}>
               {[0,1,2].map(i => <span key={i} style={{ display: 'block', width: '22px', height: '1.5px', background: 'rgba(255,255,255,0.8)' }} />)}
@@ -767,6 +846,7 @@ const pageFromPath = pathname => {
               {[...links, { label: 'Contact', id: 'contact' }].map(l => (
                 <a key={l.id} href={ROUTES[l.id].path} onClick={e => { e.preventDefault(); go(l.id); }} style={{ textDecoration: 'none', display: 'block', padding: '12px 0', textAlign: 'left', fontFamily: "'Space Grotesk',sans-serif", fontSize: '16px', color: page === l.id ? (accentColor || 'var(--accent, #00D4FF)') : 'rgba(255,255,255,0.7)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>{l.label}</a>
               ))}
+              <a href={DEMO_PHONE_TEL} style={{ textDecoration: 'none', display: 'block', padding: '12px 0', textAlign: 'left', fontFamily: "'Space Grotesk',sans-serif", fontSize: '16px', color: 'var(--accent, #00D4FF)' }}>Call Ellie now</a>
             </div>
           )}
         </nav>
@@ -781,11 +861,11 @@ const pageFromPath = pathname => {
           <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: '60px', marginBottom: '64px' }}>
             <div>
               <NodusLogo onClick={() => setPage('home')} />
-              <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '14px', lineHeight: 1.75, marginTop: '20px', maxWidth: '280px' }}>AI receptionists for UK trade and service businesses. They answer every call, quote and book the job, and text you the details.</p>
+              <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '14px', lineHeight: 1.75, marginTop: '20px', maxWidth: '280px' }}>AI receptionists for UK heating, boiler, and high-ticket trade businesses. They answer every call, quote and book the job, and text you the details.</p>
             </div>
             <div>
               <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '9px', color: 'var(--accent, #00D4FF)', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '22px' }}>Navigation</div>
-              {[['About', 'about'], ['Services', 'services'], ['Work', 'work'], ['Contact', 'contact']].map(([label, id]) => (
+              {[['Demo', 'demo'], ['About', 'about'], ['Services', 'services'], ['Work', 'work'], ['Contact', 'contact']].map(([label, id]) => (
                 <a key={id} href={ROUTES[id].path} onClick={e => { e.preventDefault(); setPage(id); }} style={{ display: 'block', textDecoration: 'none', color: 'rgba(255,255,255,0.62)', fontSize: '14px', fontFamily: "'Space Grotesk',sans-serif", marginBottom: '12px', padding: 0, transition: 'color 0.2s' }}
                   onMouseEnter={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
                   onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.62)'}>
@@ -800,6 +880,7 @@ const pageFromPath = pathname => {
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.62)'}>
                 {CONTACT_EMAIL}
               </a>
+              <a href={DEMO_PHONE_TEL} style={{ color: 'rgba(255,255,255,0.62)', fontSize: '14px', textDecoration: 'none', display: 'block', marginBottom: '12px' }}>Call Ellie: {DEMO_PHONE_DISPLAY}</a>
               <span style={{ color: 'rgba(255,255,255,0.55)', fontSize: '14px' }}>United Kingdom</span>
             </div>
           </div>
@@ -812,6 +893,24 @@ const pageFromPath = pathname => {
           </div>
         </div>
       </footer>
+    );
+
+    const DemoPage = ({ setPage }) => (
+      <div style={{ paddingTop: '90px', position: 'relative' }}>
+        <div className="grid-bg" style={{ position: 'absolute', inset: 0, height: '420px' }} />
+        <Section style={{ paddingTop: '48px', position: 'relative', zIndex: 1 }}>
+          <LiveDemoPanel headingAs="h1" title="Hear Ellie live." />
+          <ScrollReveal>
+            <div className="box-pad" style={{ marginTop: '48px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '32px', flexWrap: 'wrap', padding: '52px 60px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}>
+              <div>
+                <h2 style={{ fontSize: 'clamp(22px,3vw,38px)', fontWeight: 700, letterSpacing: '-0.035em', marginBottom: '10px' }}>Want this on your own line?</h2>
+                <p style={{ color: 'rgba(255,255,255,0.62)', fontSize: '15px' }}>Tell us how calls come in. We will map the receptionist around your jobs.</p>
+              </div>
+              <BtnPrimary onClick={() => setPage('contact')} style={{ flexShrink: 0 }}>Get in Touch</BtnPrimary>
+            </div>
+          </ScrollReveal>
+        </Section>
+      </div>
     );
 
     const NotFoundPage = ({ setPage }) => (
@@ -848,6 +947,7 @@ const pageFromPath = pathname => {
 
       const pages = {
         home: <HomePage setPage={navigate} headline={tweaks.headline} heroSubtext={tweaks.heroSubtext} overlayStrength={tweaks.overlayStrength} btnRadius={tweaks.btnRadius} accentColor={tweaks.accentColor} />,
+        demo: <DemoPage setPage={navigate} />,
         about: <AboutPage setPage={navigate} />,
         services: <ServicesPage setPage={navigate} />,
         work: <WorkPage setPage={navigate} />,

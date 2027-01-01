@@ -97,7 +97,11 @@ const assertRoute = (html, { path, h1, snippets }) => {
 const EXPECTED = {
   '/': {
     h1: 'Automate the Impossible.',
-    snippets: ['NODUS AI builds AI receptionists for UK trade and service businesses', 'They answer every call, quote and book jobs, and text you the details.', 'poster="/hero-poster.jpg"', 'preload="metadata"', 'href="/services"', 'href="/contact"', 'class="sr-only"'],
+    snippets: ['NODUS AI builds AI receptionists for UK heating, boiler, and high-ticket trade businesses', 'They answer every call, quote and book jobs, and text you the details.', 'poster="/hero-poster.jpg"', 'preload="metadata"', 'href="/demo"', 'href="/contact"', 'Hear Ellie live', 'tel:+14422880083', 'Call Ellie now', 'https://swift-clear-demo.vercel.app', 'class="sr-only"'],
+  },
+  '/demo': {
+    h1: 'Hear Ellie live.',
+    snippets: ['Call Ellie now', 'tel:+14422880083', '+1 (442) 288-0083', 'https://swift-clear-demo.vercel.app', 'my boiler', 'heat pumps', 'Ashcombe Heating', 'href="/contact"', 'Never miss a breakdown call again'],
   },
   '/about': {
     h1: 'We find the critical',
@@ -109,11 +113,11 @@ const EXPECTED = {
   },
   '/work': {
     h1: 'Case studies.',
-    snippets: ['Swift Clear', 'https://swift-clear.vercel.app', 'a UK waste-removal firm', 'not a paying client engagement', 'Book a Demo', 'Detailed case studies are in preparation'],
+    snippets: ['Ashcombe Heating', 'https://swift-clear-demo.vercel.app', 'sample UK heating and boiler firm', 'not a paying client engagement', 'Hear Ellie live', 'Book a Demo', 'Detailed case studies are in preparation'],
   },
   '/contact': {
     h1: "Let's talk.",
-    snippets: ['hello@nodusai.io', 'href="/about"', 'What size companies do you work with?'],
+    snippets: ['hello@nodusai.io', 'href="/about"', 'What size companies do you work with?', 'Can I hear the receptionist before we talk?'],
   },
 };
 
