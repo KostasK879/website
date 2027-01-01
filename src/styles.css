@@ -127,3 +127,106 @@
 
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .nav-link:hover { color: rgba(255,255,255,0.95) !important; }
+
+    .demo-panel {
+      padding: 56px 52px;
+      border-radius: 16px;
+      border: 1px solid rgba(0,212,255,0.16);
+      background: linear-gradient(160deg, rgba(0,212,255,0.07) 0%, rgba(6,6,20,0.2) 58%);
+      scroll-margin-top: 108px;
+    }
+    .demo-heading {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+    .demo-lead, .demo-audience, .demo-note {
+      max-width: 640px;
+      line-height: 1.7;
+    }
+    .demo-lead {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: rgba(255,255,255,0.78);
+      margin-bottom: 14px;
+    }
+    .demo-audience {
+      font-size: 15px;
+      color: rgba(255,255,255,0.62);
+      margin-bottom: 32px;
+    }
+    .demo-call {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      width: min(100%, 420px);
+      padding: 22px 26px;
+      border-radius: 12px;
+      background: var(--accent, #00D4FF);
+      color: #06060F;
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+    .demo-call:hover { background: rgba(0,212,255,0.86); }
+    .demo-call-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+    .demo-call-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .demo-call-number {
+      font-family: var(--mono);
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .demo-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.58);
+      margin-bottom: 28px;
+    }
+    .demo-prompts { margin-bottom: 28px; }
+    .demo-prompts-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent, #00D4FF);
+      margin-bottom: 12px;
+    }
+    .demo-prompts ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .demo-prompts li {
+      padding: 8px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+    }
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .demo-panel { padding: 32px 22px !important; }
+      .demo-call { width: 100%; padding: 20px 22px; }
+      .demo-actions { flex-direction: column; }
+      .demo-actions a, .demo-actions button { width: 100%; }
+      .hero-ctas { width: 100%; }
+      .hero-ctas a { width: min(100%, 280px); }
+    }
